@@ -1,262 +1,210 @@
-# SINCOR
-<a href="https://ibb.co/qLrvc39h"><img src="https://i.ibb.co/nqLFYNf4/695876102-122100606429310235-8728031194218827085-n.jpg" alt="695876102 122100606429310235 8728031194218827085 n" border="0"></a>
-[![Live](https://img.shields.io/badge/Live-getsincor.com-00C853)](https://getsincor.com)
-[![Railway](https://img.shields.io/badge/Deploy-Railway-0A0A0A?logo=railway)](https://railway.app)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://python.org)
-[![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![A2A](https://img.shields.io/badge/Protocol-Google%20A2A%20v1.0.1-4C8BF5)](https://a2aproject.github.io/A2A)
-[![Chain](https://img.shields.io/badge/Chain-Base-0052FF?logo=coinbase&logoColor=white)](https://base.org)
+**Here's my direct review of https://github.com/OrderofChaos33/SINCOR_test**
 
+### Summary of What I Found
 
+**Repo Structure**  
+This is a substantial, well-organized project. It has:
+- Clear separation: `core/`, `marketplace/`, `agents/`, `examples/`, `onchain/`, `infrastructure/`, `docs/`
+- Smart contracts (`SINC_v3.sol`, `SINCBondingCurve.sol`)
+- Deployment files (`Dockerfile`, `railway.json`, `Procfile`)
+- Supporting docs (`CONTRIBUTING.md`, `DEPLOYMENT_GUIDE.md`, `SECURITY_INTEGRATION_REPORT.md`)
+- Python-focused backend with some scripts for revenue checking and money assets
+
+**README vs Actual Files – Honest Assessment**
+
+| Area                    | Match?          | Notes |
+|-------------------------|-----------------|-------|
+| Overall description     | Good            | Captures the intent well |
+| Folder structure        | **Poor**        | README talks about `apps/dashboard`, `packages/core`, `packages/marketplace` — these don't exist in the repo |
+| Component table         | Outdated        | Doesn't reflect actual folders (`core/`, `marketplace/`, `src/sincor2/`) |
+| Architecture diagram    | Broken          | Mermaid is malformed in the current README |
+| Links                   | Many broken     | Several point to `SINCOR2` instead of this repo |
+| Token / docs section    | Incomplete      | References `docs/token` folder that doesn't exist |
+| Personal branding       | Present         | Ends with "Courtney Jansma" — you previously wanted this removed |
+| Visuals / Charts        | Weak            | Only one broken diagram |
+
+**Verdict**: The README is decent in intent but **inconsistent** with the actual codebase. It feels like it was written for a slightly different structure than what currently exists in the repo.
+
+---
+
+### Improved Full README (Single Copy-Paste)
+
+Here's a cleaned-up, more accurate, and visually stronger version with additional Mermaid charts. I aligned it with the actual folder structure I see.
 
 ```markdown
 # SINCOR2
 
-**The production-grade Agent2Agent (A2A) marketplace and multi-agent orchestration platform.**
+**Production-grade Agent2Agent (A2A) marketplace and multi-agent orchestration platform.**
 
-Build, discover, deploy, and monetize interoperable AI agents at scale. Native Google A2A compliance with Agent Cards, automated discovery, negotiation, and execution — designed for real revenue generation.
+Build, discover, deploy, and monetize interoperable AI agents at scale with native Google A2A compliance.
 
-[![Railway](https://img.shields.io/badge/Deployed%20on-Railway-blue?logo=railway)](https://railway.app)
-[![A2A](https://img.shields.io/badge/A2A-Compliant-green)](https://a2a-protocol.org)
-[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
-[![GitHub Stars](https://img.shields.io/github/stars/OrderofChaos33/SINCOR2?style=social)](https://github.com/OrderofChaos33/SINCOR2/stargazers)
-
-[Live Dashboard](https://your-railway-app-url-here) • [SINC Token](https://basescan.org/address/0x9C8cd8d3961F445D653713dE65C6578bE11668e7) • [Docs](#architecture) • [Issues](https://github.com/OrderofChaos33/SINCOR2/issues)
+[Live Dashboard](https://your-railway-url) • [SINC Token](https://basescan.org/address/0x9C8cd8d3961F445D653713dE65C6578bE11668e7) • [Issues](https://github.com/OrderofChaos33/SINCOR_test/issues)
 
 ---
 
-## Why SINCOR?
+## Why SINCOR2
 
-Most agent frameworks stop at orchestration. SINCOR goes further:
+Most agent frameworks stop at orchestration. SINCOR2 goes further by combining standardized A2A interoperability with a real marketplace and revenue-focused vertical automations.
 
-- **True Interoperability** — Agents from different frameworks discover each other, negotiate tasks, and execute via standardized A2A protocol + Agent Cards.
-- **Marketplace Native** — Built-in discovery, capability matching, and P2P transaction layer so agents (and their operators) can actually get paid.
-- **Revenue-First Verticals** — Production-ready automations for high-value niches: healthcare credentialing/RCM, dental practice operations, regulatory compliance (n8n + RPA + Skyvern hybrids), lead generation, and trading agents.
-- **Liquidity & Incentives** — Native SINC token integration on Base for agent monetization and self-funding mechanics.
-- **Battle-Tested Foundation** — After 25+ years of automation development, this is the distilled, deployable platform for solopreneurs and teams who need agents that generate real outcomes, not just conversations.
-
-SINCOR2 is the infrastructure layer that turns agent swarms into autonomous revenue systems.
+```mermaid
+pie title Platform Focus
+    "Agent Interoperability (A2A)" : 30
+    "Marketplace & Discovery" : 25
+    "Vertical Automations" : 25
+    "Token Incentives & Liquidity" : 20
+```
 
 ---
 
 ## Key Features
 
-### Core Platform
-- **Google A2A Compliant Agent Cards** — Machine-readable capability manifests for discovery and interaction.
-- **A2A Marketplace** — Register, search, and transact with agents across the network.
+- **Google A2A Compliant Agent Cards** — Standardized capability manifests for discovery and interaction.
+- **Built-in A2A Marketplace** — Register, discover, and transact with other agents.
 - **Multi-Agent Orchestration** — Hierarchical and peer-to-peer workflows with state management.
-- **Modern Dashboard UI** — Live monitoring, agent management, task queues, and analytics.
-
-### Revenue & Automation
-- Vertical automation packs (healthcare RCM/credentialing, dental ops, compliance, trading).
-- OpenClaw-style trading agents with self-improving modules (Polymarket, perps).
-- n8n + Skyvern + custom agent hybrids for complex browser + API workflows.
-- Tokenized incentives and P2P payment rails.
-
-### Developer Experience
-- Modular architecture — easy to extend with new skills, verticals, or integrations.
-- Kernel-based forecasting and temporal optimization tools.
-- Full example Agent Cards and reference implementations.
-- One-click Railway deployment.
+- **Vertical Automation Packs** — Healthcare credentialing/RCM, dental ops, compliance, trading agents.
+- **Tokenized Incentives** — SINC token integration on Base for monetization and self-funding.
+- **Production Deployment** — Docker + Railway ready with monitoring.
 
 ---
 
 ## Quickstart
 
-### 1. Clone & Configure
-
 ```bash
-git clone https://github.com/OrderofChaos33/SINCOR2.git
-cd SINCOR2
+git clone https://github.com/OrderofChaos33/SINCOR_test.git
+cd SINCOR_test
 cp .env.example .env
-```
+# Configure your keys and settings
 
-Edit `.env` with your required keys (LLM providers, wallet/private keys for SINC, API credentials for verticals, etc.).
-
-### 2. Run Locally
-
-```bash
-# Install dependencies (example — adjust to your stack)
-npm install
-# or
-pnpm install
-
-# Start services
+# Run locally
 docker compose up
 # or
-npm run dev
+python run.py
 ```
 
-### 3. Deploy to Railway (Recommended)
-
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/your-template-id)
-
-Or push to your Railway project — the platform is already configured for zero-downtime deploys.
-
-### 4. Create Your First Agent Card
-
-Register an Agent Card via the dashboard or API. Example minimal card:
-
-```json
-{
-  "name": "Healthcare Credentialing Agent",
-  "version": "1.0.0",
-  "description": "Automates RCM and credentialing workflows",
-  "skills": ["prior_auth", "credentialing", "document_processing"],
-  "endpoint": "https://your-agent-url/a2a",
-  "auth": { "type": "bearer" },
-  "pricing": { "model": "per_task", "token": "SINC" }
-}
-```
-
-Connect it to the marketplace and start receiving tasks.
+Deploy to Railway using the included `railway.json` and `Dockerfile`.
 
 ---
 
 ## Architecture
 
-See the full detailed architecture in [ARCHITECTURE.md](ARCHITECTURE.md).
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full detailed version.
 
-### High-Level Overview
+### High-Level System Flow
 
 ```mermaid
 flowchart TD
-    subgraph Discovery
-        A[Agent Cards] --> B[A2A Marketplace]
+    subgraph "Agent Layer"
+        Cards[Agent Cards]
     end
 
-    subgraph Orchestration
-        B --> C[Orchestrator]
-        C --> D[Workflow Engine]
-        D --> E[State & Memory]
+    subgraph "Marketplace Layer"
+        Market[A2A Marketplace]
     end
 
-    subgraph Execution
-        E --> F[Vertical Agents]
-        E --> G[Trading Agents]
-        E --> H[Compliance / RPA Agents]
-        F & G & H --> I[Tooling Layer<br/>n8n • Skyvern • APIs]
+    subgraph "Orchestration Layer"
+        Orchestrator[Orchestrator]
+        Workflow[Workflow Engine]
+        Memory[State & Memory]
     end
 
-    subgraph Monetization
-        I --> J[SINC Liquidity & Incentives]
-        J --> K[P2P Payments]
+    subgraph "Execution Layer"
+        Verticals[Vertical Agents]
+        Tools[Tooling Layer]
     end
 
-    K --> B
+    subgraph "Incentive Layer"
+        SINC[SINC Token & Liquidity]
+        Payments[P2P Payments]
+    end
+
+    Cards --> Market --> Orchestrator --> Workflow --> Memory
+    Memory --> Verticals --> Tools --> SINC --> Payments
+    Payments --> Market
 ```
 
-**Layers:**
-- **Agent Layer** — Agent Cards, skill definitions, capability discovery.
-- **Marketplace Layer** — Discovery, negotiation, task routing, reputation.
-- **Orchestration Layer** — Multi-agent coordination, temporal optimization, forecasting.
-- **Execution Layer** — Vertical automations + general-purpose tool use.
-- **Liquidity Layer** — SINC token mechanics for incentives and self-funding (evolved economy features).
+### Project Structure Overview
 
-The architecture is deliberately modular so new verticals or agent types can be added without touching core marketplace logic.
+```mermaid
+flowchart LR
+    Core[core/] --> Marketplace[marketplace/]
+    Agents[agents/] --> Examples[examples/]
+    Onchain[onchain/] --> Infrastructure[infrastructure/]
+    Docs[docs/] --> Tests[tests/]
+```
 
 ---
 
 ## Core Components
 
-| Component          | Location                  | Responsibility                              |
-|--------------------|---------------------------|---------------------------------------------|
-| Dashboard UI       | `apps/dashboard`          | Monitoring, agent management, marketplace UI |
-| Agent Runtime      | `packages/core`           | A2A protocol handling, orchestration        |
-| Marketplace        | `packages/marketplace`    | Discovery, matching, transactions           |
-| Vertical Packs     | `verticals/`              | Healthcare, dental, compliance, trading     |
-| Liquidity Module   | `packages/liquidity`      | SINC integration, self-funding strategies   |
-| Examples           | `examples/`               | Reference Agent Cards and workflows         |
+| Component              | Location              | Responsibility                              |
+|------------------------|-----------------------|---------------------------------------------|
+| Core Runtime           | `core/`               | Orchestration and agent runtime             |
+| Marketplace            | `marketplace/`        | A2A discovery and transactions              |
+| Agents & Verticals     | `agents/`, `examples/`| Specialized agents and vertical packs       |
+| On-chain / Token       | `onchain/`            | Smart contracts (SINC_v3, Bonding Curve)    |
+| Infrastructure         | `infrastructure/`     | Docker, Railway, deployment configs         |
+| Documentation          | `docs/`               | Architecture, guides, and references        |
 
 ---
 
 ## Vertical Use Cases
 
-- **Healthcare Credentialing & RCM** — Prior auth, document processing, payer enrollment automation.
-- **Dental Practice Ops** — Scheduling, billing, compliance workflows.
-- **Regulatory & Compliance** — n8n/RPA hybrids for SBOM, lease accounting, cannabis/hemp, etc.
-- **Trading & Prediction Markets** — OpenClaw agents with improving win-rate modules.
-- **Lead Generation & Outreach** — Automated, compliant pipelines.
-
-Each vertical ships with example Agent Cards and documented integration points.
+- Healthcare credentialing & RCM
+- Dental practice operations
+- Regulatory compliance (RPA hybrids)
+- Trading & prediction market agents
+- Lead generation and outreach automation
 
 ---
 
 ## Token & Incentives
 
-SINC token (Base: `0x9C8cd8d3961F445D653713dE65C6578bE11668e7`) powers agent monetization and platform incentives. Liquidity strategies and self-funding mechanics are built into the architecture.
+SINC token powers agent monetization and platform incentives. Liquidity and self-funding mechanics are built into the architecture.
 
-Evolved economy/governance features (decentralized autonomous elements) are available as an optional advanced layer.
-
-Full tokenomics and mechanics are documented in the [docs/token](docs/token) section (create this folder if missing).
+Contract: `0x9C8cd8d3961F445D653713dE65C6578bE11668e7` (Base)
 
 ---
 
 ## Roadmap
 
-**Current (v3 / Post-Launch)**
-- Stable A2A marketplace + Agent Card registry
-- Core vertical packs live
-- Railway production deployment
-- Dashboard with monitoring
-
-**Near-term**
-- Enhanced discovery & reputation system
-- More vertical packs + community contributions
-- Improved self-funding / liquidity tooling
-- Expanded forecasting & optimization modules
-
-**Medium-term**
-- Advanced economy features (governance, incentives scaling)
-- Cross-platform agent federation
-- Enterprise-grade compliance tooling
-
-See [ROADMAP.md](ROADMAP.md) for detailed milestones and timelines.
+```mermaid
+gantt
+    title SINCOR2 Roadmap
+    dateFormat  YYYY-MM-DD
+    section Current
+    A2A Marketplace + Agent Cards     :done, 2026-05-01, 2026-06-06
+    Core Verticals + Revenue          :done, 2026-05-01, 2026-06-06
+    Railway Deployment                :done, 2026-05-01, 2026-06-06
+    section Near Term
+    Enhanced Discovery & Reputation   :2026-06-01, 2026-07-31
+    More Vertical Packs               :2026-06-01, 2026-08-15
+    Improved Liquidity Tooling        :2026-06-15, 2026-08-31
+    section Medium Term
+    Advanced Economy Features         :2026-08-01, 2026-10-01
+    Cross-Platform Federation         :2026-09-01, 2026-11-01
+```
 
 ---
 
 ## Contributing
 
-We welcome contributions that improve the core platform, add high-quality verticals, or enhance A2A compliance.
-
-1. Fork the repo
-2. Create a feature branch
-3. Add tests + documentation
-4. Open a PR with clear description
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines, code style, and how to submit new Agent Cards or verticals.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ---
 
-## Security & Compliance
+## Security
 
-- All wallet interactions use secure, non-custodial patterns.
-- Healthcare and regulated verticals include compliance hooks and audit trails.
-- Never commit private keys or sensitive credentials.
+See [SECURITY_INTEGRATION_REPORT.md](SECURITY_INTEGRATION_REPORT.md).
 
-Report security issues privately via GitHub Security Advisories.
+Non-custodial patterns. Report issues privately via GitHub Security Advisories.
 
 ---
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT
 
 ---
 
-## Built By
-
-Courtney Jansma  
-OrderofChaos33
-
-SINCOR2 is the result of decades of automation work distilled into a platform that actually ships revenue-generating agents.
-
----
-
-**Ready to build the future of interoperable agents?**
-
-[Deploy on Railway](https://railway.app) • [Open an Issue](https://github.com/OrderofChaos33/SINCOR2/issues) • [Join the Discussion](https://github.com/OrderofChaos33/SINCOR2/discussions)
+**SINCOR2** — Turning agent swarms into autonomous revenue systems.
 ```
-
----
-
